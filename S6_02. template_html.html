@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Event Handling To-Do</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 2rem auto; padding: 0 1rem; }
+    .dark-mode { background: #1e1e1e; color: #f4f4f4; }
+    .completed { text-decoration: line-through; opacity: 0.6; }
+    .highlight { background-color: #fff3cd; }
+    .todo-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; }
+    .todo-text { flex: 1; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body onload="initApp()">
+  <header>
+    <h1 id="app-title" onmouseover="hoverOn(this)" onmouseout="hoverOff(this)">My To-Do List</h1>
+    <button id="theme-btn" type="button" onclick="toggleTheme()">Toggle Dark Mode</button>
+  </header>
+
+  <form id="todo-form" onsubmit="return handleFormSubmit(event)">
+    <input id="todo-input" type="text" placeholder="Add a new task..."
+           oninput="updateCharCount(this)"
+           onfocus="addHighlight(this)"
+           onblur="removeHighlight(this)" />
+    <select id="priority-select" onchange="logPriority(this)">
+      <option value="low">Low</option>
+      <option value="medium">Medium</option>
+      <option value="high">High</option>
+    </select>
+    <button id="add-btn" type="submit">Add Task</button>
+  </form>
+
+  <p>Characters: <span id="char-count">0</span></p>
+
+  <div id="controls">
+    <input id="search-input" type="text" placeholder="Filter tasks..." />
+    <button id="clear-completed-btn" type="button">Clear Completed</button>
+  </div>
+
+  <ul id="todo-list">
+    <li class="todo-item" data-priority="high">
+      <input type="checkbox" class="todo-checkbox" onchange="toggleComplete(this)" />
+      <span class="todo-text" ondblclick="renameTask(this)">Learn HTML event attributes</span>
+      <button class="delete-btn" type="button" onclick="removeTask(this)">Delete</button>
+    </li>
+    <li class="todo-item" data-priority="medium">
+      <input type="checkbox" class="todo-checkbox" onchange="toggleComplete(this)" />
+      <span class="todo-text" ondblclick="renameTask(this)">Practice addEventListener</span>
+      <button class="delete-btn" type="button" onclick="removeTask(this)">Delete</button>
+    </li>
+  </ul>
+
+  <footer>
+    <p>Total tasks: <span id="task-count">2</span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
